@@ -1,0 +1,77 @@
+{
+  "projectName": "Example Feature",
+  "branchName": "ralph/feature-example",
+  "description": "Brief description of what this PRD accomplishes",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Setup project structure",
+      "description": "Initialize the project with necessary config files and dependencies",
+      "acceptanceCriteria": [
+        "package.json exists with required dependencies",
+        "TypeScript config is set up",
+        "ESLint and Prettier configured"
+      ],
+      "priority": "high",
+      "depends": [],
+      "passes": false
+    },
+    {
+      "id": "US-002",
+      "title": "Implement core data model",
+      "description": "Create the database schema and TypeScript types",
+      "acceptanceCriteria": [
+        "Database migration created",
+        "TypeScript interfaces defined",
+        "Zod validation schemas in place"
+      ],
+      "priority": "high",
+      "depends": ["US-001"],
+      "passes": false
+    },
+    {
+      "id": "US-003",
+      "title": "Build API endpoints",
+      "description": "Create REST endpoints for CRUD operations",
+      "acceptanceCriteria": [
+        "GET /api/items returns list",
+        "POST /api/items creates new item",
+        "All endpoints have error handling"
+      ],
+      "priority": "high",
+      "depends": ["US-002"],
+      "passes": false
+    },
+    {
+      "id": "US-004",
+      "title": "Add unit tests",
+      "description": "Write tests for core business logic",
+      "acceptanceCriteria": [
+        "Tests cover happy path",
+        "Tests cover error cases",
+        "Coverage > 80%"
+      ],
+      "priority": "medium",
+      "depends": ["US-003"],
+      "passes": false
+    },
+    {
+      "id": "US-005",
+      "title": "Documentation",
+      "description": "Add README and API documentation",
+      "acceptanceCriteria": [
+        "README with setup instructions",
+        "API endpoints documented",
+        "Environment variables documented"
+      ],
+      "priority": "low",
+      "depends": ["US-003"],
+      "passes": false
+    }
+  ],
+  "qualityChecks": {
+    "typecheck": "npm run typecheck",
+    "test": "npm test",
+    "lint": "npm run lint"
+  }
+}

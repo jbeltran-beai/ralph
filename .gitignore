@@ -1,0 +1,23 @@
+# Ralph working files (generated during runs)
+prd.json
+progress.txt
+.last-branch
+
+# Archive is optional to commit
+# archive/
+
+# OS files
+.DS_Store
+
+# Sensitive config
+.env
+.env.local
+.env.*.local
+supabase.config.json
+
+# Ralph config (contains secrets - API keys, database passwords, etc.)
+.ralph/config.json
+
+# Keep the example and schema files
+!.ralph/config.example.json
+!.ralph/config.schema.json

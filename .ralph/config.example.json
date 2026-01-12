@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "project": {
+    "name": "My Awesome Project",
+    "type": "nodejs",
+    "description": "A Next.js application with Supabase backend"
+  },
+  "git": {
+    "enabled": true,
+    "autoCommit": true,
+    "autoPush": true,
+    "remote": "origin",
+    "repoUrl": "https://github.com/username/my-project",
+    "createPR": true,
+    "prBaseBranch": "main"
+  },
+  "database": {
+    "provider": "supabase",
+    "autoMigrate": true,
+    "supabase": {
+      "projectUrl": "https://xxxxxxxxxxxxx.supabase.co",
+      "projectRef": "xxxxxxxxxxxxx",
+      "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "serviceRoleKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "dbPassword": "your-db-password"
+    }
+  },
+  "apis": {
+    "stripe": {
+      "enabled": true,
+      "secretKey": "sk_test_...",
+      "publishableKey": "pk_test_...",
+      "webhookSecret": "whsec_..."
+    },
+    "resend": {
+      "enabled": true,
+      "apiKey": "re_...",
+      "fromEmail": "noreply@yourapp.com"
+    },
+    "openai": {
+      "enabled": false,
+      "apiKey": "",
+      "organization": ""
+    },
+    "custom": []
+  },
+  "env": {
+    "autoGenerate": true,
+    "template": ".env.example",
+    "mappings": {
+      "DATABASE_URL": "database.connectionString",
+      "NEXT_PUBLIC_SUPABASE_URL": "database.supabase.projectUrl",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY": "database.supabase.anonKey",
+      "SUPABASE_SERVICE_ROLE_KEY": "database.supabase.serviceRoleKey",
+      "STRIPE_SECRET_KEY": "apis.stripe.secretKey",
+      "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY": "apis.stripe.publishableKey",
+      "STRIPE_WEBHOOK_SECRET": "apis.stripe.webhookSecret",
+      "RESEND_API_KEY": "apis.resend.apiKey"
+    }
+  },
+  "onboarding": {
+    "completed": true,
+    "completedAt": "2025-01-10T12:00:00Z",
+    "skippedSections": []
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ralph Configuration",
+  "description": "Configuration for Ralph autonomous agent - stores project settings, integrations, and credentials",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Config schema version",
+      "default": "1.0"
+    },
+    "project": {
+      "type": "object",
+      "description": "Project metadata",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Project name"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["nodejs", "python", "go", "rust", "other"],
+          "description": "Project type for auto-configuring quality checks"
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief project description"
+        }
+      },
+      "required": ["name", "type"]
+    },
+    "git": {
+      "type": "object",
+      "description": "Git/GitHub configuration",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable git operations"
+        },
+        "autoCommit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-commit after each successful iteration"
+        },
+        "autoPush": {
+          "type": "boolean",
+          "default": false,
+          "description": "Auto-push commits to remote"
+        },
+        "remote": {
+          "type": "string",
+          "description": "Git remote name",
+          "default": "origin"
+        },
+        "repoUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "GitHub repository URL (e.g., https://github.com/user/repo)"
+        },
+        "createPR": {
+          "type": "boolean",
+          "default": false,
+          "description": "Auto-create PR when all stories complete"
+        },
+        "prBaseBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Base branch for PRs"
+        }
+      }
+    },
+    "database": {
+      "type": "object",
+      "description": "Database configuration",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["none", "supabase", "planetscale", "turso", "neon", "postgres", "mysql", "sqlite"],
+          "default": "none",
+          "description": "Database provider"
+        },
+        "autoMigrate": {
+          "type": "boolean",
+          "default": false,
+          "description": "Auto-run migrations after schema changes"
+        },
+        "supabase": {
+          "type": "object",
+          "description": "Supabase-specific configuration",
+          "properties": {
+            "projectUrl": {
+              "type": "string",
+              "format": "uri",
+              "description": "Supabase project URL"
+            },
+            "projectRef": {
+              "type": "string",
+              "description": "Supabase project reference ID"
+            },
+            "anonKey": {
+              "type": "string",
+              "description": "Supabase anon/public key"
+            },
+            "serviceRoleKey": {
+              "type": "string",
+              "description": "Supabase service role key (keep secret!)"
+            },
+            "dbPassword": {
+              "type": "string",
+              "description": "Database password for direct connection"
+            }
+          }
+        },
+        "planetscale": {
+          "type": "object",
+          "description": "PlanetScale-specific configuration",
+          "properties": {
+            "org": {
+              "type": "string",
+              "description": "PlanetScale organization"
+            },
+            "database": {
+              "type": "string",
+              "description": "Database name"
+            },
+            "branch": {
+              "type": "string",
+              "default": "main",
+              "description": "Database branch"
+            },
+            "host": {
+              "type": "string",
+              "description": "Database host"
+            },
+            "username": {
+              "type": "string",
+              "description": "Database username"
+            },
+            "password": {
+              "type": "string",
+              "description": "Database password"
+            }
+          }
+        },
+        "turso": {
+          "type": "object",
+          "description": "Turso-specific configuration",
+          "properties": {
+            "databaseUrl": {
+              "type": "string",
+              "description": "Turso database URL"
+            },
+            "authToken": {
+              "type": "string",
+              "description": "Turso auth token"
+            }
+          }
+        },
+        "connectionString": {
+          "type": "string",
+          "description": "Generic database connection string (for postgres/mysql/sqlite)"
+        }
+      }
+    },
+    "apis": {
+      "type": "object",
+      "description": "External API configurations",
+      "properties": {
+        "stripe": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "secretKey": {
+              "type": "string",
+              "description": "Stripe secret key"
+            },
+            "publishableKey": {
+              "type": "string",
+              "description": "Stripe publishable key"
+            },
+            "webhookSecret": {
+              "type": "string",
+              "description": "Stripe webhook signing secret"
+            }
+          }
+        },
+        "resend": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "apiKey": {
+              "type": "string",
+              "description": "Resend API key"
+            },
+            "fromEmail": {
+              "type": "string",
+              "format": "email",
+              "description": "Default from email address"
+            }
+          }
+        },
+        "openai": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "apiKey": {
+              "type": "string",
+              "description": "OpenAI API key"
+            },
+            "organization": {
+              "type": "string",
+              "description": "OpenAI organization ID"
+            }
+          }
+        },
+        "custom": {
+          "type": "array",
+          "description": "Custom API configurations",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "API name/identifier"
+              },
+              "baseUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "API base URL"
+              },
+              "apiKey": {
+                "type": "string",
+                "description": "API key"
+              },
+              "headers": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Additional headers"
+              }
+            },
+            "required": ["name"]
+          }
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "description": "Environment variable mappings - Ralph will generate .env from this",
+      "properties": {
+        "autoGenerate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-generate .env file from config"
+        },
+        "template": {
+          "type": "string",
+          "default": ".env.example",
+          "description": "Template file for .env generation"
+        },
+        "mappings": {
+          "type": "object",
+          "description": "Map config values to env vars",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "examples": [
+            {
+              "DATABASE_URL": "database.connectionString",
+              "SUPABASE_URL": "database.supabase.projectUrl",
+              "STRIPE_SECRET_KEY": "apis.stripe.secretKey"
+            }
+          ]
+        }
+      }
+    },
+    "onboarding": {
+      "type": "object",
+      "description": "Onboarding status tracking",
+      "properties": {
+        "completed": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether initial onboarding has been completed"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When onboarding was completed"
+        },
+        "skippedSections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Sections user chose to skip"
+        }
+      }
+    }
+  },
+  "required": ["version", "project"]
+}
